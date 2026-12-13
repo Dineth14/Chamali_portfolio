@@ -13,24 +13,7 @@ document.addEventListener('keydown', e => {
 for (const event of ['click','focusin']) document.addEventListener(event,e => {
   if (!e.target.closest('header')) setMenu(false)
 })
-const portraits = document.querySelector('.portraits')
-if (portraits) {
-  let current = 0
-  const items = portraits.querySelectorAll('[data-caption]')
-  function show(step) {
-    items[current].hidden = true
-    current = (current + step + items.length) % items.length
-    items[current].hidden = false
-    portraits.querySelector('figcaption span').innerHTML = '<b>0'+(current+1)+'</b> '+items[current].dataset.caption
-  }
-  portraits.querySelectorAll('button').forEach((button,i) => button.addEventListener('click', () => show(i ? 1 : -1)))
-  portraits.addEventListener('keydown', e => {
-    if (e.key === 'ArrowRight') show(1)
-    if (e.key === 'ArrowLeft') show(-1)
-  })
-}
-
-const figures = [...document.querySelectorAll('figure:not(.portraits)')]
+const figures = [...document.querySelectorAll('figure')]
 if (figures.length) {
   const viewer = document.createElement('dialog')
   viewer.setAttribute('aria-label','Enlarged image')

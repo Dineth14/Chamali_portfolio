@@ -1,15 +1,17 @@
-import {hero,photo,link,icon} from './layout.mjs'
+import {hero,link} from './layout.mjs'
+import {gallery,photo} from './media.mjs'
 import {selection,url} from './work.mjs'
 export const home=hero+selection+`
 <section class="dark section"><div class="wrap research"><h2>Industry &amp; research</h2><div>
 <p>My first internship took me into quality assurance at Lion Brewery. A year later, I joined the Advanced Materials Laboratory at SLINTEC to study graphene oxide synthesis.</p>
 ${link('~/experience/','Explore my experience','textlink','right')}</div></div></section>
-<section class="wrap section paired"><div>${photo(1)}</div><div><h2>Beyond engineering</h2>
+<section class="wrap section paired">${photo('podium')}<div><h2>Beyond engineering</h2>
 <p>At Peradeniya, I’ve hosted Colours Night, earned Full Colours in table tennis and taken on the vice-presidency of our chemical engineering society.</p>
 ${link('~/beyond-engineering/','Explore university life','textlink','right')}</div></section>`
 export const experience=`<div class="wrap section"><h1>Experience</h1>
-<section class="entry" id="slintec"><div><p class="eyebrow">September – November 2026</p><p>Research Intern<br>Advanced Materials Laboratory</p></div>
-<div><h2>Sri Lanka Institute of Nanotechnology</h2>
+<section class="entry" id="slintec">${gallery('techno-2026')}
+<div><p class="eyebrow">September – November 2026</p><h2>Sri Lanka Institute of Nanotechnology</h2>
+<p><strong>Research Intern · Advanced Materials Laboratory</strong></p>
 <p>At SLINTEC, I worked on the experimental part of a comparison between four chemical routes to graphene oxide. The work has continued beyond the laboratory through an ongoing life cycle assessment.</p>
 ${link(url(0),'Graphene oxide research')}</div></section>
 <section class="entry"><div><p class="eyebrow">August – November 2025</p><p>Intern<br>Quality Assurance Department</p></div>
@@ -33,12 +35,11 @@ const groups=[
  ['Engineering Mathematics Society','2025–present','Member, Faculty of Engineering, University of Peradeniya.'],
  ['Hill Capital Toastmasters Club','2022–present','I served as Club Secretary in 2023–24, then as Assistant Area Director for Area F3, District 82 of Toastmasters International in 2024–25.']
 ]
-const gallery=(i,caption)=>`<figure>${photo(i)}<figcaption>${caption} · GAUGE</figcaption></figure>`
 export const beyond=`<div class="wrap section life"><h1>Beyond engineering</h1><nav class="subnav" aria-label="On this page"><a href="#leadership">Leadership</a><a href="#sport">Table tennis</a><a href="#speaking">Speaking &amp; creative work</a></nav>
 <section id="leadership" class="paired"><div><p class="eyebrow">Leadership &amp; student societies</p>
 <h2>From partnerships to the vice-presidency</h2>
 <p>I joined the Society of Chemical and Process Engineering Students (SCaPES) at Peradeniya in 2024. I went on to lead the partnership development team before becoming Vice-President for 2026–27.</p>
-<dl>${positions.map(([d,name])=>`<dt>${d}</dt><dd>${name}</dd>`).join('')}</dl></div>${gallery(2,'SCaPES · PROMODE 5.0')}</section>
+<dl>${positions.map(([d,name])=>`<dt>${d}</dt><dd>${name}</dd>`).join('')}</dl></div>${gallery('podium')}</section>
 <div class="groups">${groups.map(([name,date,body])=>`<section><p class="eyebrow">${date}</p><h3>${name}</h3><p>${body}</p></section>`).join('')}</div></div>
 <section class="sport section" id="sport"><div class="wrap"><div class="paired">
 <div><p class="eyebrow">University of Peradeniya</p><h2>Table tennis</h2>
@@ -47,9 +48,10 @@ export const beyond=`<div class="wrap section life"><h1>Beyond engineering</h1><
 <div><p class="eyebrow">2024</p><h3>Recognition Colours</h3></div>
 <div><p class="eyebrow">2025</p><h3>Half Colours</h3><p>I represented Peradeniya at the Sri Lanka University Games. Our team placed fourth.</p></div>
 <div><p class="eyebrow">2026</p><h3>Full Colours</h3><p>As Vice-Captain, I co-led our team to third place at the Sri Lanka Inter-University Games.</p></div></div></div></section>
-<section id="speaking" class="wrap section"><div class="paired">${gallery(1,'At the lectern · PROMODE 5.0, 2026')}
+<section id="speaking" class="wrap section"><div class="ceremonies">
 <div><p class="eyebrow">Public speaking</p><h2>At the microphone</h2>
-<p>I’ve hosted department and society programmes since 2023, as well as faculty ceremonies. I was the compere for the university’s Colours Night in 2024 and 2025 and the Faculty of Engineering Freshers’ Event in 2025.</p></div></div>
+<p>I’ve hosted department and society programmes since 2023, as well as faculty ceremonies. I was the compere for the university’s Colours Night in 2024 and 2025 and the Faculty of Engineering Freshers’ Event in 2025.</p>
+${gallery('colours-2024')}</div>${gallery('colours-2025')}</div>
 <div class="groups"><section><h3>Debating</h3><p>My team reached the top four at the REXTRO ’25 TechTalks Debating Competition, organized by the Faculty of Engineering at the University of Ruhuna.</p></section>
 <section><h3>Campaigns &amp; videography</h3><p>I contributed to promotions for the <i>Wasanthaye Aga</i> musical show and student society campaigns. I’ve also worked with others on videos and content for university, faculty and society events.</p></section></div></section>`
 

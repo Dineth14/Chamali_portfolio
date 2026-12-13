@@ -1,4 +1,5 @@
 import {outline} from './portrait.mjs'
+import {photo,hasCV,cv} from './media.mjs'
 const paths={
  upRight:'M5 19 19 5M6 5h13v13', right:'M3 12h18m-7-7 7 7-7 7', left:'M21 12H3m7-7-7 7 7 7',down:'M12 3v18M5 14l7 7 7-7',
  mail:'M2 5h20v14H2z M2 6l10 8L22 6', file:'M5 2h9l5 5v15H5z M14 2v6h5M9 12h6m-6 4h6',
@@ -27,30 +28,21 @@ export function page(path,title,description,body,extra=''){
 <link rel="stylesheet" href="~/assets/site.css">${extra}<script src="~/assets/site.js" defer></script>
 </head><body id="top">
 <a href="#main" class="skip">Skip to content</a>
-<header><div class="wrap bar">${brand}<button id="toggle" aria-label="Menu" aria-controls="nav" aria-expanded="false">${icon('menu')}${icon('close')}</button><nav id="nav" aria-label="Main">${nav.map(entry=>`<a href="~/${entry[0]}" ${active===entry?'aria-current="'+(path===entry[0]?'page':'true')+'"':''}>${entry[1]}</a>`).join('')}<a href="~/Chamali-Galagoda-CV.pdf">CV ${icon('upRight')}</a></nav>
+<header><div class="wrap bar">${brand}<button id="toggle" aria-label="Menu" aria-controls="nav" aria-expanded="false">${icon('menu')}${icon('close')}</button><nav id="nav" aria-label="Main">${nav.map(entry=>`<a href="~/${entry[0]}" ${active===entry?'aria-current="'+(path===entry[0]?'page':'true')+'"':''}>${entry[1]}</a>`).join('')}<a href="${cvLink}">${hasCV?'CV':'Request CV'} ${icon('upRight')}</a></nav>
 ${link('mailto:'+email,'Get in touch','contact')}</div></header>
 <main id="main">${body}</main>
-<footer><div class="wrap"><div class="end">${brand}${link('mailto:'+email,email)}<a href="#top">Back to top ↑</a></div><div class="credits">© 2026 Chamali Galagoda <span>Event photography by GAUGE · PROMODE 5.0</span></div></div></footer>
+<footer><div class="wrap"><div class="end">${brand}${link('mailto:'+email,email)}<a href="#top">Back to top ↑</a></div><div class="credits">© 2026 Chamali Galagoda ${photo('portrait')?'<span>PROMODE 5.0 photography · GAUGE</span>':''}</div></div></footer>
 </body></html>`.replaceAll('~/',root)
 }
-export const photos=[
- ['portrait','Chamali Galagoda at the SCaPES PROMODE 5.0 event','PROMODE 5.0, 2026',420,508],
- ['podium','Chamali speaking into a microphone at the lectern','At the lectern, 2026',886,644],
- ['society','Chamali smiling in front of the PROMODE backdrop','SCaPES, 2026',480,524]
-]
-export function photo(i,eager=false){
- const [file,alt,,w,h]=photos[i]
- return `<img src="~/assets/${file}.webp" srcset="~/assets/${file}-sm.webp 320w, ~/assets/${file}.webp ${w}w" sizes="(max-width: 600px) 86vw, ${w}px" alt="${alt}" width="${w}" height="${h}" ${eager?'fetchpriority="high"':'loading="lazy"'}>`
-}
+const cvLink=hasCV?'~/'+cv:'mailto:'+email+'?subject=CV%20request'
+const portrait=photo('portrait',true)
 export const hero=`<section class="hero"><div class="wrap intro">
 <div class="bio"><h1>Chamali <br>Galagoda</h1>
 <p class="role">Chemical &amp; Process Engineering Undergraduate</p>
 <p class="location">${icon('pin')}University of Peradeniya, Sri Lanka</p>
 <p class="summary">I’m a final-year engineering student interested in nanotechnology, materials engineering, sustainable process design and life cycle assessment.</p>
-<div class="actions">${link('#selected','Selected work','button','down')}${link('~/Chamali-Galagoda-CV.pdf',icon('file')+'Curriculum vitae','cv')}</div></div>
-<figure class="portraits" aria-label="Portraits by GAUGE">${outline}<div class="frame">
-${photos.map((p,i)=>`<div data-caption="${p[2]}" ${i?'hidden':''}>${photo(i,!i)}</div>`).join('')}</div>
-<figcaption><span aria-live="polite"><b>01</b> PROMODE 5.0, 2026</span><div class="controls"><button aria-label="Previous photograph">${icon('left')}</button><button aria-label="Next photograph">${icon('right')}</button></div></figcaption></figure>
+<div class="actions">${link('#selected','Selected work','button','down')}${link(cvLink,icon('file')+(hasCV?'Curriculum vitae':'Request CV'),'cv')}</div></div>
+${portrait?`<div class="portrait">${outline}<div class="frame">${portrait}</div></div>`:'<img class="monogram" width="68" height="58" src="~/assets/cg.svg" alt="">'}
 </div></section>
 <section aria-label="Academic highlights" class="highlights"><div class="wrap">
 ${[['degree','B.Sc. Engineering (Honours)','2023 – Present'],['book','Cumulative GPA · 3.83/4.00','Upon completion of third year'],['seal','Lean Six Sigma','Yellow Belt certification']].map(([id,h,p])=>`<div>${icon(id)}<div><strong>${h}</strong><span>${p}</span></div></div>`).join('')}

@@ -1,6 +1,7 @@
 import {mkdirSync,writeFileSync,copyFileSync,existsSync} from 'node:fs'
 import {fileURLToPath} from 'node:url'
-import {page,photos} from './layout.mjs'
+import {page} from './layout.mjs'
+import {release,media,files,cv,hasCV} from './media.mjs'
 import {projects,work,cases,additional} from './work.mjs'
 import {home,experience,beyond} from './life.mjs'
 
@@ -14,19 +15,15 @@ const routes=[
  ['beyond-engineering/','Beyond engineering','SCaPES leadership, university table tennis, hosting Colours Night and creative collaborations.',beyond]
 ]
 const base=process.env.PUBLIC_BASE
-const release=process.argv.includes('--release')
 const out=release?'dist':'preview'
 if(release && (process.env.CONTENT_APPROVED!=='yes'||!base?.startsWith('https://')||!base.endsWith('/')))throw Error('Release requires content clearance and the final HTTPS base URL ending in /')
 if(release&&existsSync(out))throw Error('Archive the previous dist folder before creating a new release.')
-const media=release?'../approved':'../review/media'
-const files=photos.flatMap(([name])=>[name+'.webp',name+'-sm.webp'])
-const cv='Chamali-Galagoda-CV.pdf'
-for(const f of [...files,cv])if(!existsSync(media+'/'+f))throw Error('Missing '+media+'/'+f)
+if(release&&!hasCV)throw Error('The approved CV is missing')
 mkdirSync(out+'/assets',{recursive:true})
 for(const f of ['cg.svg','site.css','site.js','share.jpg','layers.svg','crystal.svg','steel.svg','wave.svg','court.svg','newsreader.woff2','dm-sans.woff2','italic.woff2','dm-sans-license.txt','newsreader-license.txt'])
  copyFileSync('static/'+f,out+'/assets/'+f)
-for(const f of files)copyFileSync(media+'/'+f,out+'/assets/'+f)
-copyFileSync(media+'/'+cv,out+'/'+cv)
+for(const f of files)copyFileSync(media+f,out+'/assets/'+f)
+if(hasCV)copyFileSync(media+cv,out+'/'+cv)
 for(const [path,title,description,body] of routes){
  mkdirSync(out+'/'+path,{recursive:true})
  let html=page(path,title,description,body)

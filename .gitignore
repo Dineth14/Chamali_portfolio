@@ -4,3 +4,9 @@ node_modules/
 *.pdf
 .env*
 Thumbs.db
+*.webp
+*.jpeg
+*.jpg
+!static/share.jpg
+*.heic
+*.docx

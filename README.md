@@ -2,22 +2,22 @@
 
 ## Local preview
 
-Open [preview/index.html](preview/index.html) directly. For a local server, run these commands from the portfolio folder in PowerShell with Node.js 22 or later.
+Run these commands from the repository root with Node.js 22 or later. No package installation is needed. After building, you can also open `preview/index.html` directly.
 
 ```powershell
 node build.mjs
 node serve.mjs
 ```
 
-Open [the preview](http://127.0.0.1:4173/) and press Ctrl+C in that terminal to stop the server. If the preview is already running, rebuild and refresh. The build needs no package install. It expects the six prepared WebP files and reviewed draft PDF under the adjacent private folder `../review/media/`. Keep that folder with the local workspace. The repository excludes the generated preview and private originals.
+Open [the preview](http://127.0.0.1:4173/) and press Ctrl+C in that terminal to stop the server. If the preview is already running, rebuild and refresh. A clean clone builds all eight pages with a CG monogram, text-led event sections and an email link to request the CV. All personal and event photographs, the CV and the generated output stay out of Git.
 
 ## Update the site
 
-- Edit `layout.mjs` for navigation, portrait captions, the academic email, introduction and highlights.
+- Edit `layout.mjs` for navigation, the single profile image, the academic email, introduction and highlights.
 - Edit `life.mjs` for the rest of the homepage, internships, education, societies, sport and hosting. Edit `work.mjs` for the project list, case studies and coursework.
-- Edit `static/site.css` for type, colour and layouts. `static/site.js` handles the mobile menu, portraits and keyboard-accessible image viewer.
+- Edit `static/site.css` for type, colour and layouts. `static/site.js` handles the mobile menu and keyboard-accessible image viewer.
 - Edit `art.mjs` and run `node art.mjs` here to regenerate the conceptual SVGs. Keep any future scientific figures separate, credited and cleared. Use the existing figure and figcaption markup for the enlargement controls.
-- For new photographs, add two WebP sizes, remove metadata and update the width, height, alt text and caption in `photos`. The first portrait uses a custom CSS clip from `portrait.mjs`. When replacing it, remove the `.frame div:first-child img` rule or revise the outline. Review the credit in the footer.
+- The optional private folder `../review/media/` holds the full-size and 320px WebP pair for each image, e.g. `portrait.webp` and `portrait-sm.webp`. The supported names are `portrait`, `podium`, `colours-2024`, `colours-2025` and `techno-2026`. Update dimensions, captions, alt text and attribution in `media.mjs` when replacing images. For a new portrait, revise the outline in `portrait.mjs` or remove the `.frame img` clip in the CSS. Keep the private folder outside the repository.
 - For a CV update, replace the sanitized `Chamali-Galagoda-CV.pdf` in the private media folder. Never use the original CV as a drop-in replacement. Use the private review report for checks.
 - Register new pages and descriptions in `build.mjs`. Prefix internal links with `~/` to support hosting in a subdirectory. Keep the asset list explicit.
 - Rebuild with `node build.mjs`. Check a phone and a desktop, the mobile menu, arrow keys, Escape, academic address, PDF and image credits.
