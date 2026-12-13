@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="680" viewBox="0 0 1000 680" fill="none"><defs>
+<linearGradient id="ground" x2=".9" y2=".6"><stop stop-color="#efe7d8"/><stop offset="1" stop-color="#d9bda6"/></linearGradient>
+<linearGradient id="glass" x2="1" y2=".4"><stop stop-color="#fff8e9" stop-opacity=".76"/><stop offset=".66" stop-color="#c4876b" stop-opacity=".45"/><stop offset="1" stop-color="#955540" stop-opacity=".76"/></linearGradient></defs>
+<path fill="url(#ground)" d="M0 0H1000V680H0Z"/>
+<g stroke="#9a5944" stroke-width="1" opacity=".48"><circle cx="500" cy="340" r="301"/><circle cx="500" cy="340" r="237"/><path d="M500 0V680M0 340H1000M0 680 1000 0M0 0 1000 680"/></g>
+<g transform="translate(355 410) rotate(-43) scale(0.86)" stroke="#905741" stroke-linejoin="round">
+<path fill="url(#glass)" d="M0-230 121-105 110 126 5 228-115 132-125-110Z"/>
+<path fill="#fffbf4" fill-opacity=".42" d="M0-230-55-86-40 151-115 132-125-110Z"/>
+<path fill="url(#glass)" d="M121-105 45-70 40 145 110 126Z M-40 151 5 228 40 145Z"/>
+<path fill="#fff7ef" fill-opacity=".45" d="M0-230 45-70-55-86Z"/>
+<path d="M-55-86 45-70 40 145-40 151Z M-125-110-55-86 M40 145 5 228"/>
+</g><g transform="translate(615 389) rotate(48) scale(0.94)" stroke="#905741" stroke-linejoin="round">
+<path fill="url(#glass)" d="M0-230 121-105 110 126 5 228-115 132-125-110Z"/>
+<path fill="#fffbf4" fill-opacity=".42" d="M0-230-55-86-40 151-115 132-125-110Z"/>
+<path fill="url(#glass)" d="M121-105 45-70 40 145 110 126Z M-40 151 5 228 40 145Z"/>
+<path fill="#fff7ef" fill-opacity=".45" d="M0-230 45-70-55-86Z"/>
+<path d="M-55-86 45-70 40 145-40 151Z M-125-110-55-86 M40 145 5 228"/>
+</g><g transform="translate(491 315) rotate(11) scale(1.15)" stroke="#905741" stroke-linejoin="round">
+<path fill="url(#glass)" d="M0-230 121-105 110 126 5 228-115 132-125-110Z"/>
+<path fill="#fffbf4" fill-opacity=".42" d="M0-230-55-86-40 151-115 132-125-110Z"/>
+<path fill="url(#glass)" d="M121-105 45-70 40 145 110 126Z M-40 151 5 228 40 145Z"/>
+<path fill="#fff7ef" fill-opacity=".45" d="M0-230 45-70-55-86Z"/>
+<path d="M-55-86 45-70 40 145-40 151Z M-125-110-55-86 M40 145 5 228"/>
+</g><g transform="translate(535 490) rotate(78) scale(0.55)" stroke="#905741" stroke-linejoin="round">
+<path fill="url(#glass)" d="M0-230 121-105 110 126 5 228-115 132-125-110Z"/>
+<path fill="#fffbf4" fill-opacity=".42" d="M0-230-55-86-40 151-115 132-125-110Z"/>
+<path fill="url(#glass)" d="M121-105 45-70 40 145 110 126Z M-40 151 5 228 40 145Z"/>
+<path fill="#fff7ef" fill-opacity=".45" d="M0-230 45-70-55-86Z"/>
+<path d="M-55-86 45-70 40 145-40 151Z M-125-110-55-86 M40 145 5 228"/>
+</g></svg>
