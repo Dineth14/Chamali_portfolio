@@ -22,9 +22,19 @@ Open [the preview](http://127.0.0.1:4173/) and press Ctrl+C in that terminal to 
 - Register new pages and descriptions in `build.mjs`. Prefix internal links with `~/` to support hosting in a subdirectory. Keep the asset list explicit.
 - Rebuild with `node build.mjs`. Check a phone and a desktop, the mobile menu, arrow keys, Escape, academic address, PDF and image credits.
 
-## Future public build
+## GitHub Pages
 
-The preview is for local review only. Never publish the workspace, the repository root, the preview folder or the private review directory. Keep the source repository private pending consent.
+The [Pages workflow](https://github.com/Dineth14/Chamali_portfolio/actions/workflows/pages.yml) builds and checks the site on pushes to `main`. The repository's Pages publishing source must be **GitHub Actions**. Every build gets the site address from GitHub and checks links, assets, canonical URLs and the sitemap. Only `dist/` is packaged. The Pages build always excludes local photographs and PDFs, including any in the approved folder. It uses a monogram and a CV request link.
 
-After Chamali approves the final text, academic email, photo rights and CV, place only the authorized media under `../approved/` using the same filenames as the preview inputs. Set `PUBLIC_BASE` to the confirmed full HTTPS site address including any project path and trailing slash. Set `CONTENT_APPROVED` to `yes` only after approval. Run `node build.mjs --release` to generate a fresh `dist/` including a sitemap, absolute sharing image URLs and canonical links. Archive an earlier dist before rebuilding. Inspect the output and verify its PDF link. This command performs no upload. Only the contents of dist are intended for GitHub Pages or another static host, and publishing requires separate permission.
+After Chamali approves the site copy and public academic email, open the workflow, choose **Run workflow** on **main**, tick the publish checkbox and run it. Leaving the box unchecked runs the checks only. The deployment job reports the published address.
+
+To test the Pages build locally from a clean checkout, use PowerShell.
+
+```powershell
+$env:PUBLIC_BASE = 'https://dineth14.github.io/Chamali_portfolio/'
+node build.mjs --pages
+node check-pages.mjs
+```
+
+Archive any previous `dist/` before rebuilding. Never deploy the local preview or the repository root. The separate `--release` mode can include media from `../approved/` for an authorized local export when `CONTENT_APPROVED=yes`. The Pages workflow does not use that mode.
 

@@ -1,10 +1,11 @@
 import {existsSync} from 'node:fs'
 import {fileURLToPath} from 'node:url'
 
-export const release = process.argv.includes('--release')
+export const pages = process.argv.includes('--pages')
+export const release = pages || process.argv.includes('--release')
 export const media = fileURLToPath(new URL(release ? '../approved/' : '../review/media/',import.meta.url))
 export const cv = 'Chamali-Galagoda-CV.pdf'
-export const hasCV = existsSync(media+cv)
+export const hasCV = !pages && existsSync(media+cv)
 export const files = []
 
 // Only use complete image pairs. No media folder is needed for a source-only preview.
@@ -17,7 +18,7 @@ const photos = {
 }
 for(const name of Object.keys(photos)){
  const pair = [name+'.webp',name+'-sm.webp']
- if(pair.every(file=>existsSync(media+file))) files.push(...pair)
+ if(!pages && pair.every(file=>existsSync(media+file))) files.push(...pair)
 }
 export function photo(name,eager=false){
  if(!files.includes(name+'.webp')) return ''
