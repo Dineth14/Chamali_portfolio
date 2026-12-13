@@ -1,4 +1,3 @@
-import {outline} from './portrait.mjs'
 import {photo,hasCV,cv} from './media.mjs'
 const paths={
  upRight:'M5 19 19 5M6 5h13v13', right:'M3 12h18m-7-7 7 7-7 7', left:'M21 12H3m7-7-7 7 7 7',down:'M12 3v18M5 14l7 7 7-7',
@@ -31,7 +30,7 @@ export function page(path,title,description,body,extra=''){
 <header><div class="wrap bar">${brand}<button id="toggle" aria-label="Menu" aria-controls="nav" aria-expanded="false">${icon('menu')}${icon('close')}</button><nav id="nav" aria-label="Main">${nav.map(entry=>`<a href="~/${entry[0]}" ${active===entry?'aria-current="'+(path===entry[0]?'page':'true')+'"':''}>${entry[1]}</a>`).join('')}<a href="${cvLink}">${hasCV?'CV':'Request CV'} ${icon('upRight')}</a></nav>
 ${link('mailto:'+email,'Get in touch','contact')}</div></header>
 <main id="main">${body}</main>
-<footer><div class="wrap"><div class="end">${brand}${link('mailto:'+email,email)}<a href="#top">Back to top ↑</a></div><div class="credits">© 2026 Chamali Galagoda ${photo('portrait')?'<span>PROMODE 5.0 photography · GAUGE</span>':''}</div></div></footer>
+<footer><div class="wrap"><div class="end">${brand}${link('mailto:'+email,email)}<a href="#top">Back to top ↑</a></div><div class="credits">© 2026 Chamali Galagoda <span>PROMODE 5.0 photography · GAUGE</span></div></div></footer>
 </body></html>`.replaceAll('~/',root)
 }
 const cvLink=hasCV?'~/'+cv:'mailto:'+email+'?subject=CV%20request'
@@ -42,7 +41,7 @@ export const hero=`<section class="hero"><div class="wrap intro">
 <p class="location">${icon('pin')}University of Peradeniya, Sri Lanka</p>
 <p class="summary">I’m a final-year engineering student interested in nanotechnology, materials engineering, sustainable process design and life cycle assessment.</p>
 <div class="actions">${link('#selected','Selected work','button','down')}${link(cvLink,icon('file')+(hasCV?'Curriculum vitae':'Request CV'),'cv')}</div></div>
-${portrait?`<div class="portrait">${outline}<div class="frame">${portrait}</div></div>`:'<img class="monogram" width="68" height="58" src="~/assets/cg.svg" alt="">'}
+<div class="portrait">${portrait}</div>
 </div></section>
 <section aria-label="Academic highlights" class="highlights"><div class="wrap">
 ${[['degree','B.Sc. Engineering (Honours)','2023 – Present'],['book','Cumulative GPA · 3.83/4.00','Upon completion of third year'],['seal','Lean Six Sigma','Yellow Belt certification']].map(([id,h,p])=>`<div>${icon(id)}<div><strong>${h}</strong><span>${p}</span></div></div>`).join('')}

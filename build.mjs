@@ -1,7 +1,7 @@
 import {mkdirSync,writeFileSync,copyFileSync,existsSync} from 'node:fs'
 import {fileURLToPath} from 'node:url'
 import {page} from './layout.mjs'
-import {pages,release,media,files,cv,hasCV} from './media.mjs'
+import {pages,release,media,photoFiles,cv,hasCV} from './media.mjs'
 import {projects,work,cases,additional} from './work.mjs'
 import {home,experience,beyond} from './life.mjs'
 
@@ -26,7 +26,7 @@ if(release&&existsSync(out))throw Error('Archive the previous dist folder before
 mkdirSync(out+'/assets',{recursive:true})
 for(const f of ['cg.svg','site.css','site.js','share.jpg','layers.svg','crystal.svg','steel.svg','wave.svg','court.svg','newsreader.woff2','dm-sans.woff2','italic.woff2','dm-sans-license.txt','newsreader-license.txt'])
  copyFileSync('static/'+f,out+'/assets/'+f)
-for(const f of files)copyFileSync(media+f,out+'/assets/'+f)
+for(const f of photoFiles)copyFileSync('static/photos/'+f,out+'/assets/'+f)
 if(hasCV)copyFileSync(media+cv,out+'/'+cv)
 for(const [path,title,description,body] of routes){
  mkdirSync(out+'/'+path,{recursive:true})
